@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAAH on Dino</title>
+  <style>
+    /* ── Design System ─────────────────── */
+    :root {
+      --bg: #0f0f13;
+      --surface: #1a1a24;
+      --surface2: #242435;
+      --accent: #ff4444;
+      --accent2: #ff8800;
+      --green: #00e676;
+      --text: #f0f0ff;
+      --text-muted: #888899;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 300px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── Header ────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1a0a0a, #1a1a24);
+      border-bottom: 1px solid #ff44441a;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dino-emoji {
+      font-size: 36px;
+      animation: dinoWalk 0.5s steps(1) infinite;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    @keyframes dinoWalk {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-3px); }
+      100% { transform: translateY(0px); }
+    }
+    .header-text h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+    .header-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Body ──────────────────────────── */
+    .body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── Toggle Card ───────────────────── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid #ffffff0d;
+      padding: 14px 16px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .toggle-label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toggle-label span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .toggle-label span:last-child {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+    .toggle-switch input { display: none; }
+    .toggle-track {
+      position: absolute;
+      inset: 0;
+      background: var(--surface2);
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      border: 1px solid #ffffff12;
+    }
+    .toggle-thumb {
+      position: absolute;
+      width: 18px; height: 18px;
+      top: 2px; left: 2px;
+      background: #666;
+      border-radius: 50%;
+      transition: transform 0.25s ease, background 0.25s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+    .toggle-switch input:checked ~ .toggle-track  { background: var(--accent); border-color: var(--accent); }
+    .toggle-switch input:checked ~ .toggle-track .toggle-thumb {
+      transform: translateX(20px);
+      background: #fff;
+    }
+
+    /* ── Volume Slider ─────────────────── */
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .slider-label span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .slider-label span:last-child {
+      font-size: 12px;
+      color: var(--accent2);
+      font-weight: 700;
+      min-width: 36px;
+      text-align: right;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--surface2);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 8px #ff880066;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* ── Status Badge ──────────────────── */
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      background: var(--surface2);
+      border-radius: 8px;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.3s;
+    }
+    .status-dot.active { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .status-dot.inactive { background: var(--accent); }
+
+    /* ── Test Button ───────────────────── */
+    .test-btn {
+      width: 100%;
+      padding: 10px;
+      background: linear-gradient(135deg, #ff4444, #ff8800);
+      border: none;
+      border-radius: var(--radius);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .test-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .test-btn:active { transform: scale(0.97); }
+
+    /* ── Footer ────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 10px 16px 14px;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .footer a {
+      color: var(--accent2);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="dino-emoji">🦕</div>
+    <div class="header-text">
+      <h1>FAAH on Dino</h1>
+      <p>Crash sound injector for Chrome Dino</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- Toggle Card -->
+    <div class="card">
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <span>FAAH Sound Effect</span>
+          <span>Play sound when dino crashes</span>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleEnabled" checked />
+          <div class="toggle-track">
+            <div class="toggle-thumb"></div>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Volume Card -->
+    <div class="card">
+      <div class="slider-label">
+        <span>🔊 Volume</span>
+        <span id="volumeDisplay">85%</span>
+      </div>
+      <input type="range" id="volumeSlider" min="0" max="100" value="85" />
+    </div>
+
+    <!-- Status -->
+    <div class="status-badge">
+      <div class="status-dot active" id="statusDot"></div>
+      <span id="statusText">Ready — open chrome://dino to play!</span>
+    </div>
+
+    <!-- Test Sound Button -->
+    <button class="test-btn" id="testBtn">
+      💥 Test FAAH Sound
+    </button>
+  </div>
+
+  <div class="footer">
+    <span>Made with 🔥 &nbsp;|&nbsp; Go to <a href="#" id="openDino">chrome://dino</a></span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
